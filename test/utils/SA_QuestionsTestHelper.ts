@@ -163,4 +163,14 @@ export class SA_QuestionsTestHelper {
 
     return questions;
   }
+
+  async createPublishedRandomQuestions(
+    count: number,
+  ): Promise<ViewQuestionDto[]> {
+    const questions = await this.createRandomQuestions(count);
+    await Promise.all(
+      questions.map((q) => this.publishQuestion(q.id, { published: true })),
+    );
+    return questions.map((q) => ({ ...q, published: true }));
+  }
 }
